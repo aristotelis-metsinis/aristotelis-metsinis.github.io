@@ -107,6 +107,49 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-r
 .stack .card > p a, .stack .links a { overflow-wrap: anywhere; }   /* long course URLs must wrap on a phone */
 .stack .muted { color: var(--muted); }
 
+/* ---------- article pages (.card.prose): long running text with a contents list (cellular page; reuse for the other text pages) ----------
+   One full-width card. .doc = contents column (.toc, sticky) + .text. Frames up to 900 px wide: the contents list sits above the text.
+   No text-width limit (owner decision: use the whole frame). Rules stay under .prose / .toc: nothing here touches the other pages. */
+.card.prose { display: block; padding: 24px 28px 28px; }
+.doc { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 36px; }
+.toc { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow-y: auto; font-size: .95rem; line-height: 1.4; }
+.prose .toc p { margin: 0 0 10px; font-weight: 700; color: var(--muted); line-height: 1.4; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { position: relative; padding-left: 18px; }
+.toc li + li { margin-top: 12px; }
+.toc li::before { content: ""; position: absolute; left: 3px; top: .55em; width: 7px; height: 7px; background: var(--accent); border-radius: 1px; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.prose p { margin: 0 0 1em; line-height: 1.65; }
+.prose section { margin-top: 30px; }
+.prose h2 { margin: 0 0 .75em; padding-left: 12px; border-left: 4px solid var(--accent); font-size: 1.15rem; line-height: 1.3; scroll-margin-top: 12px; }
+.prose sup { font-size: .72em; line-height: 0; color: var(--muted); }
+.prose math { font-size: 1.1em; }
+.tablewrap { overflow-x: auto; margin: 4px 0 1.2em; }
+.power { border-collapse: collapse; width: 100%; font-size: .95rem; }
+.power th, .power td { padding: 8px 14px; border: 1px solid var(--line); text-align: left; }
+.power thead th { background: var(--tint); font-weight: 700; }
+.power tbody th { font-weight: 600; text-align: center; }
+.power td:nth-child(2) { text-align: center; }
+.refs { margin: 0; padding-left: 1.8em; font-size: .95rem; line-height: 1.55; }
+.refs li { margin: 0 0 .55em; padding-left: .3em; }
+@media (max-width: 900px) {
+	.doc { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+	.toc { position: static; max-height: none; overflow: visible; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 760px) {
+	.card.prose { padding: 16px 16px 20px; }
+	.prose section { margin-top: 24px; }
+	.power th, .power td { padding: 7px 10px; }
+}
+@media print {
+	.toc { display: none; }
+	.doc { display: block; }
+	.card.prose { break-inside: auto; }
+	.prose h2 { break-after: avoid; }
+	.tablewrap, .refs li { break-inside: avoid; }
+}
+
 /* ---------- narrow frames / phone ---------- */
 @media (max-width: 760px) {
 	.page { padding: 20px 16px 16px; }
