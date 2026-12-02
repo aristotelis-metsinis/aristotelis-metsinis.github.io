@@ -86,7 +86,7 @@ function formatTooltipProbability(probability) {
 }
 
 function formatTooltipTraffic(traffic) {
-  return Number(traffic).toString();
+  return Number(Number(traffic).toPrecision(12)).toString(); // 0.6000000000000001 -> 0.6 (display only)
 }
 
 function showChartTooltip(tooltip, pointElement, chartShell) {
@@ -173,7 +173,7 @@ function renderSummary(result) {
   resultsSummary.textContent = `Calculated ${maxCircuits} Erlang B curves from 0 to ${maxTraffic} Erlangs using a ${trafficStep} traffic step.`;
   trafficPointCount.textContent = String(result.traffic.length);
   curveCount.textContent = String(result.curves.length);
-  yAxisMinimum.textContent = `1e-${minLossExponent}`;
+  yAxisMinimum.innerHTML = `10<sup>−${minLossExponent}</sup>`; // validated integer
 
   chartShell.innerHTML = renderChartSvg(result);
   attachChartTooltip(chartShell);
