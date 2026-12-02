@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="el" lang="el">
+<html lang="en">
 <head>
   <title>Homepages of Aristotelis Metsinis...</title>
-  <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-  <meta name="description" content="Homepages of Aristotelis Metsinis: curriculum vitae, MSc. projects such as an article on GSM, Mathematical & Statistical topics, Java applets, miscellaneous web site links" />
-  <meta name="keywords" content="Homepages of Aristotelis Metsinis,Homepages of Aristotelis Metsinis,Erlang's Loss Formula,Erlang B,Telecommunication networks" />
+  <meta charset="utf-8" />
+  <meta name="description" content="Homepages of Aristotelis Metsinis: curriculum vitae, MSc. projects such as an article on GSM, Mathematical &amp; Statistical topics, miscellaneous web site links" />
+  <meta name="keywords" content="Homepages of Aristotelis Metsinis,Erlang's Loss Formula,Erlang B,Telecommunication networks" />
   <meta name="author" content="Aristotelis Metsinis" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="stylesheet" type="text/css" href="css/ccs_2.css" />
-  <link rel="stylesheet" type="text/css" href="css/ccs_1.css" />
-  <link rel="stylesheet" type="text/css" href="css/erlang.css" />
+  <link rel="stylesheet" type="text/css" href="css/content.css" />
   <link rel="stylesheet" type="text/css" href="css/erlang-modern.css" />
   <link rel="shortcut icon" type="image/x-icon" href="img/favicon.ico" />
   <script type="text/javascript">
@@ -20,44 +18,36 @@
   </script>
 </head>
 <body>
-  <br />
-  <table width="100%" border="0" cellpadding="10">
-    <tr>
-      <td>
-        <p class="documentDescription">Erlang's Loss Formula</p>
-        <div class="plain">
-          <p>
-            Important feature in the theory of the Telecommunication networks is the Erlang's Loss formula which computes the probability that a "call offered to a group of circuits finds that all circuits are busy".
-          </p>
+  <main class="page">
+    <header class="phead">
+      <h1>Erlang’s Loss Formula</h1>
+    </header>
 
-          <p><u>Introduction</u></p>
-          <p>
-            Lets assume a <i>M/M/r/r queuing system</i>. Namely a system of <i>r servers</i> circuits where the arrival process and the <i>service time</i> follow a <i>Poisson distribution</i> with <i>mean arrival rate <font face="Symbol">l</font></i> and <i>mean service time 1/<font face="Symbol">m</font></i> respectively. The system does not provide waiting room. Thereby all blocked calls are cleared.
-          </p>
-          <p>
-            It can be proved that the <i>probability that all servers are busy</i> is given by the <i>Erlang B</i> formula which is defined as follows:
-            <img src="img/imageNJE.JPG" alt="Erlang B formula" border="0" height="92" width="109" align="middle" />,
-            where <i>a=<font face="Symbol">l</font>/<font face="Symbol">m</font></i> denotes the traffic load, whose units are Erlangs.
-            It might be worth mentioning that the <i>Erlang's Loss Formula</i> (Erlang B) also <i>computes</i> the probabilities of blocking for <i>M/G/r/r queuing systems</i>, where the service times are independent identically distributed according to some general distribution G.
-          </p>
-          <p>
-            It is useful to note the recursive form for the Erlang B formula, which simplifies the numerical evaluation:
-            <img src="img/imageSRH.JPG" alt="Recursive Erlang B formula" border="0" height="48" width="167" align="middle" />,
-            where E(r,a) is the probability of blocking, "a" the traffic offered in Erlangs, "r" the number of circuits and E(0,a)=1.
-          </p>
-          <p>
-            Some useful characteristics can be observed by examining the Erlang B formula:
-          </p>
-          <ul>
-            <li>1. For a given blocking probability, the traffic carried by the system increases as the number of circuits increases.</li>
-            <li>2. For a given number of circuits, blocking probability increases as traffic load increases.</li>
-          </ul>
+    <article class="card prose">
+      <p>An important feature of the theory of telecommunication networks is Erlang’s loss formula, which computes the probability that a “call offered to a group of circuits finds that all circuits are busy”.</p>
 
-          <section class="erlang-calculator" aria-labelledby="erlang-calculator-title">
-            <div class="calculator-intro">
-              <h2 id="erlang-calculator-title">Interactive Erlang B Calculator</h2>
-              <p>Calculate Erlang B loss probabilities for a range of offered traffic and circuit groups directly in your browser.</p>
-            </div>
+      <section id="introduction">
+        <h2>Introduction</h2>
+        <p>Let us assume an <i>M/M/r/r queuing system</i>, namely a system of <i>r servers</i> (circuits) where calls arrive according to a <i>Poisson process</i> with <i>mean arrival rate λ</i>, and <i>service times</i> are exponentially distributed with <i>mean 1/μ</i>. The system has no waiting room; therefore, all blocked calls are cleared.</p>
+        <p>It can be proved that the <i>probability that all servers are busy</i> is given by the <i>Erlang B</i> formula, which is defined as follows:</p>
+        <div class="eq"><math display="block"><mstyle displaystyle="true"><mrow><mrow><mi>E</mi><mrow><mo>(</mo><mi>r</mi><mo>,</mo><mi>a</mi><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mstyle displaystyle="true"><mfrac><msup><mi>a</mi><mi>r</mi></msup><mrow><mi>r</mi><mo>!</mo></mrow></mfrac></mstyle><mstyle displaystyle="true"><munderover><mo>&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>r</mi></munderover><mstyle displaystyle="true"><mfrac><msup><mi>a</mi><mi>i</mi></msup><mrow><mi>i</mi><mo>!</mo></mrow></mfrac></mstyle></mstyle></mfrac><mo>,</mo></mrow></mstyle></math></div>
+        <p>where <i>a</i> = λ/μ denotes the traffic load, measured in Erlangs. It is worth mentioning that <i>Erlang’s loss formula</i> (Erlang B) also gives the blocking probability of <i>M/G/r/r queuing systems</i>, where the service times are independent and identically distributed according to a general distribution G.</p>
+        <p>It is useful to note the recursive form of the Erlang B formula, which simplifies the numerical evaluation:</p>
+        <div class="eq"><math display="block"><mstyle displaystyle="true"><mrow><mrow><mi>E</mi><mrow><mo>(</mo><mi>r</mi><mo>,</mo><mi>a</mi><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><mi>a</mi><mspace width="0.17em"></mspace><mrow><mi>E</mi><mrow><mo>(</mo><mrow><mi>r</mi><mo>&#x2212;</mo><mn>1</mn></mrow><mo>,</mo><mi>a</mi><mo>)</mo></mrow></mrow></mrow><mrow><mi>r</mi><mo>+</mo><mi>a</mi><mspace width="0.17em"></mspace><mrow><mi>E</mi><mrow><mo>(</mo><mrow><mi>r</mi><mo>&#x2212;</mo><mn>1</mn></mrow><mo>,</mo><mi>a</mi><mo>)</mo></mrow></mrow></mrow></mfrac><mo>,</mo></mrow></mstyle></math></div>
+        <p>where <span class="nw"><i>E</i>(<i>r</i>, <i>a</i>)</span> is the probability of blocking, <i>a</i> is the offered traffic in Erlangs, <i>r</i> is the number of circuits and <span class="nw"><i>E</i>(0, <i>a</i>) = 1</span>.</p>
+        <p>Some useful characteristics can be observed by examining the Erlang B formula:</p>
+        <ol>
+          <li>For a given blocking probability, the traffic carried by the system increases as the number of circuits increases.</li>
+          <li>For a given number of circuits, the blocking probability increases as the traffic load increases.</li>
+        </ol>
+      </section>
+    </article>
+
+    <section class="erlang-calculator" aria-labelledby="erlang-calculator-title">
+      <div class="calculator-intro">
+        <h2 id="erlang-calculator-title">Interactive Erlang B Calculator</h2>
+        <p>Calculate Erlang B loss probabilities for a range of offered traffic and circuit groups directly in your browser.</p>
+      </div>
 
             <div class="calculator-layout">
               <form id="parameters-form" class="card" novalidate>
@@ -66,22 +56,26 @@
 
                 <div class="field-group">
                   <label for="max-circuits">Max Circuits Number</label>
-                  <input id="max-circuits" name="maxCircuits" type="number" inputmode="numeric" step="1" min="1" autocomplete="off" aria-describedby="max-circuits-error" />
+                  <input id="max-circuits" value="40" name="maxCircuits" type="number" inputmode="numeric" step="1" min="1" autocomplete="off" aria-describedby="max-circuits-hint max-circuits-error" />
+                  <p id="max-circuits-hint" class="field-hint">Whole number, 1 or more. Example: 40</p>
                   <p id="max-circuits-error" class="field-error" role="alert"></p>
                 </div>
                 <div class="field-group">
                   <label for="max-traffic">Max Offered Traffic</label>
-                  <input id="max-traffic" name="maxTraffic" type="number" inputmode="decimal" step="any" min="0" autocomplete="off" aria-describedby="max-traffic-error" />
+                  <input id="max-traffic" value="50" name="maxTraffic" type="number" inputmode="decimal" step="any" min="0" autocomplete="off" aria-describedby="max-traffic-hint max-traffic-error" />
+                  <p id="max-traffic-hint" class="field-hint">In Erlangs, greater than 0. Example: 50</p>
                   <p id="max-traffic-error" class="field-error" role="alert"></p>
                 </div>
                 <div class="field-group">
-                  <label for="min-loss-exponent">Min Erlang Loss Prob. 1e-</label>
-                  <input id="min-loss-exponent" name="minLossExponent" type="number" inputmode="numeric" step="1" min="1" autocomplete="off" aria-describedby="min-loss-exponent-error" />
+                  <label for="min-loss-exponent">Min Erlang Loss Prob. 10<sup>−<i>x</i></sup></label>
+                  <input id="min-loss-exponent" value="4" name="minLossExponent" type="number" inputmode="numeric" step="1" min="1" autocomplete="off" aria-describedby="min-loss-exponent-hint min-loss-exponent-error" />
+                  <p id="min-loss-exponent-hint" class="field-hint">Whole number <i>x</i>. Example: 4 puts the chart bottom at 10<sup>−4</sup> (0.0001)</p>
                   <p id="min-loss-exponent-error" class="field-error" role="alert"></p>
                 </div>
                 <div class="field-group">
                   <label for="traffic-step">Traffic Axis Step</label>
-                  <input id="traffic-step" name="trafficStep" type="number" inputmode="decimal" step="any" min="0" autocomplete="off" aria-describedby="traffic-step-error" />
+                  <input id="traffic-step" value="0.2" name="trafficStep" type="number" inputmode="decimal" step="any" min="0" autocomplete="off" aria-describedby="traffic-step-hint traffic-step-error" />
+                  <p id="traffic-step-hint" class="field-hint">Greater than 0, up to the maximum traffic. Example: 0.2</p>
                   <p id="traffic-step-error" class="field-error" role="alert"></p>
                 </div>
 
@@ -105,11 +99,8 @@
                 </div>
               </section>
             </div>
-          </section>
-        </div>
-      </td>
-    </tr>
-  </table>
+    </section>
+  </main>
 
   <script type="module" src="js/erlang.js"></script>
 </body>
